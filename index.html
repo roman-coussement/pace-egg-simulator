@@ -52,10 +52,18 @@ small{color:#ffce5b;letter-spacing:.13em;font-size:.77em;text-transform:uppercas
 #hud{font-size:10px;max-width:38%}#hud h2{font-size:15px}#panel{width:61%;left:56%;padding:6px 12px}#line{font-size:13px;margin:3px}#hint{font-size:11px}#walk,#act{min-height:36px;padding:4px;margin:3px auto 6px}
 #notice{top:30%}#ward .plate{left:auto;right:2%;transform:none}#costumeTitle{left:21%;top:22%}
 }
+#joy{width:clamp(104px,28vw,132px);aspect-ratio:1;height:auto;transform:none;touch-action:none;border:2px solid #ffde86;background:radial-gradient(circle,#174749e0 0 42%,#0f3034ce 43% 67%,#173138eb 68%);box-shadow:0 3px 10px #0006,inset 0 0 0 5px #13282777;display:grid;place-items:center}
+#joy>*{pointer-events:none}
+#joy span{font:12px system-ui;position:absolute;color:#ffe193}
+#joy span:nth-child(1){top:3%}#joy span:nth-child(2){right:5%}#joy span:nth-child(3){bottom:4%}#joy span:nth-child(4){left:5%}
+#knob{left:29%;top:29%;height:42%;width:42%;background:radial-gradient(circle at 38% 25%,#fff7cc,#ffcd58 65%,#dc8f27);box-shadow:0 3px 1px #a96721,0 5px 9px #0008;border:2px solid #fff2c1}
+#joy.held{border-color:#62ffe6}#joy.waiting{opacity:.35}
+@media(orientation:portrait){#joy{bottom:max(30dvh,230px);left:max(12px,env(safe-area-inset-left))}}
+@media(orientation:landscape) and (max-height:530px){#joy{width:min(26dvh,17vw);bottom:max(5vh,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left))}#joy span{font-size:10px}}
 </style><body><div id="boot"><img src="cover.webp" alt="Pace Egg Simulator Company Edition"><div><strong id="status">PREPARING WEAVERS SQUARE…</strong><progress id="load" value="0" max="20"></progress></div></div><div id=shade></div><section id=home><div id=logo><div class=over>✿　HEPTONSTALL　•　GOOD FRIDAY　✿</div><h1>PACE <b>EGG</b></h1><span id=band>SIMULATOR</span></div><button class=main id=start>▶　Start performance</button><button id=browse>Meet the company</button><button id=book>Play guide, photo &amp; history</button></section>
 <div id=foot>WEAVERS SQUARE　 •　 COMPANY EDITION</div>
 <div id=hud class=plate hidden><small id=step></small><h2 id=role></h2><span id=stats></span><div id=track></div></div>
 <div id=nav><button id=sound>♫ On</button><button id=pause hidden>Ⅱ Pause</button></div>
 <div id=notice></div><section id=panel class=plate hidden><div class=tools><small id=speaker></small><button id=repeat>↻ Replay</button><button id=hold>Hold</button></div><div id=line></div><button id=walk class=main hidden>Walk to mark</button><div id=hint></div><div id=bar hidden><div id=zone></div><div id=pin></div></div><button id=act class=main hidden></button></section>
-<div id=joy hidden><div id=knob></div></div><div id=modal hidden><article class=plate id=dialog></article></div>
-<div id=ward hidden><button id=exitWard>‹ Back</button><div id=costumeTitle></div><div class=plate><small id=count></small><button id=prev aria-label="Previous model">◀</button> <button id=closer title="Change view"></button> <button id=next aria-label="Next model">▶</button></div></div><script defer src="engine.js"></script><script defer src="game.js"></script></body></html>
+<div id=joy hidden role="group" aria-label="Drag joystick to move"><span aria-hidden="true">▲</span><span aria-hidden="true">▶</span><span aria-hidden="true">▼</span><span aria-hidden="true">◀</span><div id=knob></div></div><div id=modal hidden><article class=plate id=dialog></article></div>
+<div id=ward hidden><button id=exitWard>‹ Back</button><div id=costumeTitle></div><div class=plate><small id=count></small><button id=prev aria-label="Previous model">◀</button> <button id=closer title="Change view"></button> <button id=next aria-label="Next model">▶</button></div></div><script defer src="engine.js"></script><script defer src="game.js?v=audio-pad-2"></script></body></html>
