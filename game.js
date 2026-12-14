@@ -406,11 +406,10 @@ const useTrack=applePhone||new URLSearchParams(location.search).get('audio')==='
 const player=useTrack?document.getElementById('companyTrack'):null
 const chapters={"intro": [0.0, 5], "square": [6.6, 26], "walk": [34.2, 6.2], "laugh": [42.0, 2.53], "clap": [46.13, 4], "shoe": [51.72998, 0.4], "horn": [53.72998, 0.84], "bell": [56.16998, 1.7], "clang": [59.46998, 0.81], "0": [61.87998, 5.73009], "1": [69.21007, 7.89009], "2": [78.70016, 5.93009], "3": [86.23025, 7.73009], "4": [95.56034, 6.0373], "5": [103.19764, 7.17009], "6": [111.96773, 3.33009], "7": [116.89782, 7.08238], "8": [125.5802, 5.87739], "9": [133.0576, 7.01009], "10": [141.66769, 4.85009], "11": [148.11776, 8.90705], "12": [158.62481, 3.41009], "13": [163.6349, 3.73197], "14": [168.96687, 6.74029], "15": [177.30717, 5.73009], "0_1": [184.63726, 2.28764], "0_2": [188.5249, 5.09009], "3_1": [195.21499, 1.65009], "3_2": [198.46508, 2.29197], "3_3": [202.35705, 3.25197], "4_1": [207.209, 2.97621], "4_2": [211.78522, 1.63376], "5_1": [215.01898, 1.25009], "5_2": [217.86907, 2.93009], "6_1": [222.39914, 2.69009], "6_2": [226.68923, 1.89009], "6_3": [230.17932, 1.80934], "7_1": [233.58866, 2.29197], "8_1": [237.48063, 2.81472], "8_2": [241.89535, 1.93639], "11_1": [245.43175, 2.94893], "11_2": [249.98068, 1.33197], "11_3": [252.91265, 1.73009]}
 let chapter='',target=0,blocked=false,startPending=false,playID=0,decodeStarted=false
-const checkSound=$('checkSound')
 function soundUI(){
  const retry=mode==='play'&&!muted&&(player?blocked:audio?.state!=='running')
  const btn=$('sound')
- btn.textContent=muted?'Enable sound':retry?'Tap for sound':mode==='title'?'Test sound':'Mute'
+ btn.textContent=muted?'Enable sound':retry?'Tap for sound':'Mute'
  btn.setAttribute('aria-label',btn.textContent)
 }
 function failed(){
@@ -445,7 +444,6 @@ if(player){
  player.addEventListener('playing',()=>{blocked=false;startPending=false;soundUI()})
 }
 function unlock(){
- checkSound.pause()
  if(player){
   if(!chapter)seekTrack('intro')
   if(!muted&&(player.paused||blocked)&&!startPending)startTrack()
@@ -485,7 +483,6 @@ function voiceTime(){
 }
 function stopMedia(){
  if(player){++playID;player.pause();chapter='';blocked=false;startPending=false}
- checkSound.pause()
 }
 function recover(){
  if(mode!=='play'||muted)return
@@ -495,10 +492,6 @@ function recover(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')pauseGame();else if(!document.hidden)recover()})
 window.addEventListener('pageshow',recover)
 function soundAction(){
- if(mode==='title'){
-  if(!checkSound.paused){checkSound.pause();return}
-  checkSound.currentTime=0;checkSound.muted=false;checkSound.play().catch(()=>{location.href='check.m4a'});return
- }
  if(mode!=='play')return
  if(!muted&&(player?blocked:audio?.state!=='running')){
   if(player){startPending=false;seekTrack(vocal?.key||'intro')}
@@ -512,8 +505,6 @@ function soundAction(){
  if(master)master.gain.value=muted?0:.92
  soundUI()
 }
-checkSound.onplaying=()=>{if(mode==='title')$('sound').textContent='Stop test'}
-checkSound.onpause=soundUI
 function noise(key,vol=1,rate=1,pan=0,offset=0,loop=false,voice=false){
  if(player){trackEffect(key);return null}if(!audio||!buffers[key])return null
  const s=audio.createBufferSource(),v=audio.createGain(),p=audio.createStereoPanner()
@@ -604,7 +595,7 @@ function ui(){
 
  let play=mode==='play',title=mode==='title'
  for(let id of ['home','shade','foot'])$(id).hidden=!title
- for(let id of ['panel','hud','pause'])$(id).hidden=!play
+ for(let id of ['panel','hud','pause','sound'])$(id).hidden=!play
  $('joy').hidden=!play||!touch;$('modal').hidden=play||title;ring.visible=play;halo.visible=play
 }
 function title(){
