@@ -1,0 +1,61 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>Pace Egg Simulator • Company Edition</title><meta name="theme-color" content="#102d30"><meta name="description" content="Take the stage in Heptonstall. Play eight roles in a voiced, interactive Good Friday folk play."><meta property="og:title" content="Pace Egg Simulator • Company Edition"><meta property="og:image" content="https://roman-coussement.github.io/pace-egg-simulator/cover.webp"><link rel="icon" href="cover.webp">
+<style>
+*{box-sizing:border-box;user-select:none;touch-action:none}body{margin:0;background:#25474a;color:#fff9df;font-family:"Trebuchet MS",sans-serif;font-weight:bold;overflow:hidden}canvas{filter:saturate(.91)}canvas,#shade{position:fixed;inset:0}#shade{background:linear-gradient(90deg,#07252cc7,transparent 64%),linear-gradient(0deg,#0e1d29a6,transparent 26%);pointer-events:none}
+button{font:inherit;cursor:pointer;color:inherit;border:none;background:#133538ee;border-radius:14px;padding:13px 20px;box-shadow:0 4px #091f23;transition:.13s}button:hover{filter:brightness(1.18);transform:translateY(-2px)}button:active{transform:translateY(3px)}button:focus-visible{outline:3px solid white}
+#home{position:fixed;left:6.5%;top:48%;transform:translateY(-50%);text-align:center;font-size:min(1vw,1.7vh);width:40em}
+#logo{transform:rotate(-4deg);margin-bottom:4em;filter:drop-shadow(0 .6em 0 #102e32)}
+h1{font:normal 11.9em/.98 Impact,"DIN Condensed",sans-serif;margin:0;letter-spacing:-.025em;-webkit-text-stroke:.085em #102e32;paint-order:stroke fill;white-space:nowrap;text-shadow:0 .035em #dccda6}
+h1 b{font-weight:normal;color:#ffca43;text-shadow:0 .035em #e58725}
+#band{display:inline-block;background:#bf3432;box-shadow:inset 0 0 0 .065em #ff7455,0 0 0 .13em #102e32;font:normal 3.1em/1.22 Impact,sans-serif;letter-spacing:.21em;padding:0 .4em 0 .6em;transform:skew(-7deg);border-radius:.1em}
+.over{font-size:1.26em;color:#fff5cb;letter-spacing:.17em;text-shadow:0 2px 5px #162020;margin-bottom:1.35em}
+.main{background:linear-gradient(#ffde68,#ffb32b);color:#182e2e;border:3px solid #fff0ac;box-shadow:0 5px #bb611d,0 8px #142e2c;font-family:"Arial Black",sans-serif;font-size:1.12em}
+#home button{display:block;width:72%;margin:.85em auto;font-size:1.48em;padding:.76em;border-radius:.74em}
+#home .main{font-size:1.76em}
+#nav{position:fixed;top:18px;right:2%;display:flex;gap:10px}#nav button{padding:11px 15px}
+#foot{position:fixed;bottom:4%;width:100%;text-align:center;text-shadow:0 2px 4px #000;font-size:clamp(12px,1.2vw,18px)}
+#hud{position:fixed;left:2%;top:18px;max-width:65%;pointer-events:none}.plate{background:#112f32f5;border:1px solid #ffffff32;box-shadow:0 4px 10px #13222750;padding:15px 21px;border-radius:17px}
+small{color:#ffce5b;letter-spacing:.13em;font-size:.77em;text-transform:uppercase}h2{font:normal 2.2em/1.1 Impact,sans-serif;letter-spacing:.015em;margin:.23em 0}#track{display:flex;gap:4px;margin-top:12px}#track i{height:5px;border-radius:6px;flex:1;background:#ffffff35}
+#panel{position:fixed;bottom:4%;left:50%;transform:translateX(-50%);width:min(530px,69%);text-align:center}#line{font-family:Georgia,serif;font-size:1.15em;font-style:italic;margin-bottom:9px;color:#fff5dc}#act{width:100%;padding:9px}#bar{height:20px;border-radius:10px;background:#081b20;position:relative;margin:15px 0}#zone,#pin{position:absolute;height:100%;border-radius:5px;background:#63d8a1}#pin{height:150%;width:6px;margin-left:-3px;top:-25%;background:white;box-shadow:0 0 5px #000}
+#notice{position:fixed;top:23%;width:100%;text-align:center;font:32px Impact;color:#ffdb66;text-shadow:0 3px 5px black;pointer-events:none}
+#modal{position:fixed;inset:0;background:#071921a8;display:grid;place-items:center}article{width:min(550px,93vw);max-height:92vh;overflow:auto;touch-action:pan-y;padding:28px!important;font-weight:normal;line-height:1.42}article *{touch-action:pan-y}article button{font-weight:bold;margin:6px 7px 6px 0;background:#285054}a{color:#8de6cd}#joy{position:fixed;left:3vw;bottom:6vh;width:106px;height:106px;border-radius:50%;border:2px solid #fff9;background:#132c3280}#knob{position:absolute;left:30px;top:30px;width:42px;height:42px;background:#fff9db;border-radius:100%} [hidden]{display:none!important}
+@media(max-width:760px),(max-height:530px){body{font-size:12px}#panel{width:60%;left:63%}.plate{padding:9px 12px}#nav button{padding:8px}#hud{max-width:55%}h2{font-size:1.65em}#joy{transform:scale(.76);transform-origin:left bottom}#foot{font-size:11px}}
+@media(max-aspect-ratio:4/5){#home{left:8%;font-size:2.1vw;top:68%}#foot{bottom:2%}#panel{left:50%;bottom:2%;width:94%}#joy{bottom:27%}#nav{flex-direction:column}#shade{background:linear-gradient(0deg,#08262cba,transparent 80%)}}
+.tools{display:flex;align-items:center;gap:7px;margin-bottom:9px}.tools small{margin-right:auto;text-align:left}.tools button{font-size:.81em;box-shadow:none;background:#315254;padding:6px 10px;border-radius:7px}.tools button:disabled{opacity:.4;cursor:default}#hold[aria-pressed=true]{background:#ffce5b;color:#142a2c}#panel{bottom:2.4%;width:min(565px,72%)}#line{font-family:Georgia,serif;font-weight:400;font-size:1.22em;line-height:1.31}#hint{color:#bcd4ce;font-size:.88em}@media(max-aspect-ratio:4/5){#panel{width:96%}#joy{bottom:32%}}@media(max-height:510px){#panel{padding:7px 12px;width:60%}#line{font-size:1em}.tools{margin-bottom:2px}#bar{margin:7px 0;height:12px}#act{padding:4px}}#ward{position:fixed;inset:0;pointer-events:none}#ward button{pointer-events:auto}#ward .plate{position:absolute;text-align:center;bottom:2.5%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:10px 16px}#ward button{padding:10px 15px;font-size:.9em}#ward #exitWard{position:absolute;left:2%;top:3%}#ward small{display:block;margin-bottom:7px}#costumeTitle{position:absolute;top:3%;left:50%;transform:translateX(-50%);font:700 clamp(18px,3vh,30px) Georgia;text-shadow:0 2px 5px #000;text-align:center}#closer{min-width:9em}@media(max-aspect-ratio:4/5){#home{top:62%}#costumeTitle{top:7%}#ward .plate{bottom:1%}}@media(max-height:530px){#ward .plate{padding:4px}#ward small{display:none}} #boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:99;background:radial-gradient(ellipse at center,#295652,#071c20);text-align:center;color:#ffe289;font:700 12px system-ui;letter-spacing:.12em}
+#boot img{height:min(77dvh,126vw);max-width:94vw;object-fit:contain;border-radius:10px;box-shadow:0 9px 36px #0006}
+#load{display:block;width:100%;margin-top:10px;height:9px;accent-color:#fec34f}
+#walk{width:100%;margin:4px 0 11px;padding:11px}
+@media(pointer:coarse),(max-width:760px){
+#act,#walk{min-height:44px;touch-action:manipulation;font:bold 16px system-ui}
+#hint{font-size:13px}#panel{bottom:max(12px,env(safe-area-inset-bottom))}
+#nav,#hud{top:max(10px,env(safe-area-inset-top))}#nav{right:max(10px,env(safe-area-inset-right))}
+#hud{left:max(10px,env(safe-area-inset-left));max-width:62%}
+#nav button,.tools button{min-height:36px;font-size:13px;padding:7px 10px}
+#joy{left:max(14px,env(safe-area-inset-left));bottom:8vh;transform:scale(.92)}
+#joy:active{background:#113637cc}
+#track{margin-top:6px}#track i{height:3px}
+#step{font-size:10px}#notice{font-size:23px;top:29%}
+#ward button{min-height:42px}#ward .plate{bottom:max(8px,env(safe-area-inset-bottom))}
+#home button{font-family:system-ui;font-weight:800}
+}
+@media(max-aspect-ratio:4/5){
+#home{top:65%;font-size:min(2.25vw,1.22dvh);width:42em;left:50%;transform:translate(-50%,-50%)}
+#home button{font-size:1.66em;min-height:42px;width:84%}#home .main{font-size:1.91em}
+#joy{bottom:clamp(179px,29dvh,260px)}
+#panel{width:94%;left:50%;padding:12px}#line{font-size:16px}#bar{height:16px;margin:10px 0}
+#foot{bottom:max(10px,env(safe-area-inset-bottom))}
+#hud{width:65%}#costumeTitle{top:10%}
+}
+@media(max-height:520px) and (orientation:landscape){
+#home{font-size:min(1vw,1.54dvh);left:7%;width:47em}
+#home button{font-size:2em;width:94%;margin:.75em auto;padding:.65em}#home .main{font-size:2.4em}
+#logo{margin-bottom:2.5em}#foot{bottom:1%;font-size:9px}
+#hud{font-size:10px;max-width:38%}#hud h2{font-size:15px}#panel{width:61%;left:56%;padding:6px 12px}#line{font-size:13px;margin:3px}#hint{font-size:11px}#walk,#act{min-height:36px;padding:4px;margin:3px auto 6px}
+#notice{top:30%}#ward .plate{left:auto;right:2%;transform:none}#costumeTitle{left:21%;top:22%}
+}
+</style><body><div id="boot"><img src="cover.webp" alt="Pace Egg Simulator Company Edition"><div><strong id="status">PREPARING WEAVERS SQUARE…</strong><progress id="load" value="0" max="20"></progress></div></div><div id=shade></div><section id=home><div id=logo><div class=over>✿　HEPTONSTALL　•　GOOD FRIDAY　✿</div><h1>PACE <b>EGG</b></h1><span id=band>SIMULATOR</span></div><button class=main id=start>▶　Start performance</button><button id=browse>Meet the company</button><button id=book>Play guide, photo &amp; history</button></section>
+<div id=foot>WEAVERS SQUARE　 •　 COMPANY EDITION</div>
+<div id=hud class=plate hidden><small id=step></small><h2 id=role></h2><span id=stats></span><div id=track></div></div>
+<div id=nav><button id=sound>♫ On</button><button id=pause hidden>Ⅱ Pause</button></div>
+<div id=notice></div><section id=panel class=plate hidden><div class=tools><small id=speaker></small><button id=repeat>↻ Replay</button><button id=hold>Hold</button></div><div id=line></div><button id=walk class=main hidden>Walk to mark</button><div id=hint></div><div id=bar hidden><div id=zone></div><div id=pin></div></div><button id=act class=main hidden></button></section>
+<div id=joy hidden><div id=knob></div></div><div id=modal hidden><article class=plate id=dialog></article></div>
+<div id=ward hidden><button id=exitWard>‹ Back</button><div id=costumeTitle></div><div class=plate><small id=count></small><button id=prev aria-label="Previous model">◀</button> <button id=closer title="Change view"></button> <button id=next aria-label="Next model">▶</button></div></div><script defer src="engine.js"></script><script defer src="game.js"></script></body></html>
